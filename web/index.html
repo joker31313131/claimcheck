@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaimCheck — on-chain fact-checking on GenLayer</title>
+<style>
+  body { font-family: system-ui, sans-serif; background:#0b0f14; color:#e8eef4; margin:0; padding:40px 20px; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 40px; margin: 0 0 8px; }
+  .sub { color:#9fb3c8; margin-bottom: 32px; }
+  .card { background:#131a22; border:1px solid #22303f; border-radius:14px; padding:20px; margin-bottom:16px; }
+  .step { color:#7fd4a8; font-weight:700; letter-spacing:.08em; font-size:12px; }
+  .verdict { display:inline-block; background:#123524; color:#7fd4a8; border:1px solid #1f5c3d;
+             border-radius:999px; padding:4px 14px; font-weight:700; }
+  code, .mono { font-family: ui-monospace, monospace; font-size: 13px; word-break: break-all; color:#bcd3e8; }
+  a { color:#7fb8d4; }
+  .label { color:#9fb3c8; font-size:12px; letter-spacing:.06em; margin-top:14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ClaimCheck</h1>
+  <p class="sub">On-chain fact-checking: submit a claim + evidence URL, GenLayer validators fetch the
+  evidence live and judge it — SUPPORTED, REFUTED, or UNVERIFIABLE — with the verdict recorded on-chain.</p>
+
+  <div class="card"><div class="step">STEP 1</div>
+    <p><strong>Submit a claim</strong> with a public evidence URL. Claim and URL are immutable once submitted.</p></div>
+  <div class="card"><div class="step">STEP 2</div>
+    <p><strong>Validators check it.</strong> Inside a non-deterministic block they fetch the evidence page
+    and ask their LLMs whether it supports or refutes the claim (Equivalence Principle consensus).</p></div>
+  <div class="card"><div class="step">STEP 3</div>
+    <p><strong>Verdict on-chain.</strong> Verdict, confidence and reason are stored permanently.
+    Each claim is checked exactly once; submitter track record accumulates on-chain.</p></div>
+
+  <div class="card">
+    <div class="step">LIVE DEMO VERDICT (REAL, FROM STUDIO TESTNET)</div>
+    <p><strong>Claim:</strong> GenLayer documentation describes a Prediction Market Intelligent Contract
+    that resolves a football game outcome using the Equivalence Principle.</p>
+    <p><span class="verdict">SUPPORTED · confidence 100</span></p>
+    <p>The evidence page explicitly describes a Football Prediction Market Intelligent Contract that
+    determines a football game outcome and states it uses the Equivalence Principle.</p>
+    <div class="label">CONTRACT (STUDIO, CHAIN 61999)</div>
+    <div class="mono">0x8a4FeBB1aE62BbD838a1BbEE6d49704Dd94bbB4e</div>
+    <div class="label">CHECK TX</div>
+    <div class="mono">0x03fcbccc0321fae04eda7fb7d6ba6b7f9bddc4abb588e868441caa15f1c552a0</div>
+    <div class="label">EXPLORER</div>
+    <p><a href="https://explorer-studio.genlayer.com/address/0x8a4FeBB1aE62BbD838a1BbEE6d49704Dd94bbB4e">explorer-studio.genlayer.com</a></p>
+    <p class="sub">Demo data above is the real on-chain result of claim #1, shown statically on this page.</p>
+  </div>
+</main>
+</body>
+</html>
